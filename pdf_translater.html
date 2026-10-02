@@ -1,0 +1,3483 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>
+    English PDF to Hindi PDF
+</title>
+
+
+<!-- =========================================================
+     PDF.JS
+========================================================= -->
+
+<script
+    src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs"
+    type="module"
+></script>
+
+
+<!-- =========================================================
+     PDF-LIB
+========================================================= -->
+
+<script
+    src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"
+></script>
+
+
+<style>
+
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+*{
+    box-sizing:border-box;
+}
+
+html,
+body{
+    margin:0;
+    padding:0;
+    min-height:100%;
+}
+
+body{
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background:#f4f6f9;
+
+    color:#172033;
+
+}
+
+
+/* =========================================================
+   CONTAINER
+========================================================= */
+
+.container{
+
+    width:
+        min(1000px,94%);
+
+    margin:
+        35px auto;
+
+}
+
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.card{
+
+    background:#ffffff;
+
+    border-radius:20px;
+
+    padding:30px;
+
+    box-shadow:
+        0 12px 40px
+        rgba(0,0,0,.08);
+
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.header{
+
+    text-align:center;
+
+    margin-bottom:28px;
+
+}
+
+.header h1{
+
+    margin:0;
+
+    font-size:30px;
+
+    line-height:1.25;
+
+}
+
+.header p{
+
+    max-width:760px;
+
+    margin:10px auto 0;
+
+    color:#667085;
+
+    line-height:1.6;
+
+}
+
+
+/* =========================================================
+   UPLOAD
+========================================================= */
+
+.upload-box{
+
+    display:block;
+
+    border:2px dashed #cbd5e1;
+
+    border-radius:16px;
+
+    padding:40px 20px;
+
+    text-align:center;
+
+    cursor:pointer;
+
+    background:#fafbfc;
+
+    transition:.2s;
+
+}
+
+.upload-box:hover{
+
+    border-color:#ff7a00;
+
+    background:#fff8f0;
+
+}
+
+.upload-box.drag{
+
+    border-color:#ff7a00;
+
+    background:#fff4e5;
+
+}
+
+.upload-box input{
+
+    display:none;
+
+}
+
+.upload-icon{
+
+    font-size:48px;
+
+    margin-bottom:10px;
+
+}
+
+.upload-title{
+
+    font-size:18px;
+
+    font-weight:700;
+
+}
+
+.upload-sub{
+
+    margin-top:8px;
+
+    color:#667085;
+
+    font-size:14px;
+
+}
+
+
+/* =========================================================
+   FILE INFO
+========================================================= */
+
+.file-info{
+
+    display:none;
+
+    margin-top:15px;
+
+    padding:13px;
+
+    border:1px solid #e2e8f0;
+
+    border-radius:10px;
+
+    background:#f8fafc;
+
+}
+
+.file-name{
+
+    font-weight:700;
+
+    word-break:break-word;
+
+}
+
+.file-size{
+
+    margin-top:4px;
+
+    color:#667085;
+
+    font-size:13px;
+
+}
+
+
+/* =========================================================
+   ENGINE BOX
+========================================================= */
+
+.engine-box{
+
+    margin-top:20px;
+
+    padding:16px;
+
+    border:1px solid #dbeafe;
+
+    border-radius:12px;
+
+    background:#eff6ff;
+
+    font-size:13px;
+
+    line-height:1.65;
+
+}
+
+.engine-title{
+
+    color:#1d4ed8;
+
+    font-weight:800;
+
+    margin-bottom:4px;
+
+}
+
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+.start-btn{
+
+    width:100%;
+
+    height:52px;
+
+    margin-top:20px;
+
+    border:0;
+
+    border-radius:11px;
+
+    background:#ff7a00;
+
+    color:#fff;
+
+    font-size:16px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+}
+
+.start-btn:hover{
+
+    background:#e96800;
+
+}
+
+.start-btn:disabled{
+
+    opacity:.5;
+
+    cursor:not-allowed;
+
+}
+
+
+/* =========================================================
+   PROGRESS
+========================================================= */
+
+.progress-section{
+
+    display:none;
+
+    margin-top:30px;
+
+}
+
+.progress-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:9px;
+
+}
+
+.progress-title{
+
+    font-size:20px;
+
+    font-weight:700;
+
+}
+
+.progress-percent{
+
+    color:#ff7a00;
+
+    font-weight:800;
+
+    font-size:20px;
+
+}
+
+.progress{
+
+    width:100%;
+
+    height:18px;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    background:#e5e7eb;
+
+}
+
+.progress-bar{
+
+    width:0%;
+
+    height:100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ff7a00,
+            #ffb000
+        );
+
+    transition:
+        width .25s ease;
+
+}
+
+.status{
+
+    margin-top:12px;
+
+    color:#667085;
+
+    font-size:14px;
+
+}
+
+
+/* =========================================================
+   PAGE LIST
+========================================================= */
+
+.page-list{
+
+    margin-top:16px;
+
+    max-height:300px;
+
+    overflow:auto;
+
+    border:1px solid #e5e7eb;
+
+    border-radius:12px;
+
+    background:#fafafa;
+
+}
+
+.page-row{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:11px 13px;
+
+    border-bottom:
+        1px solid #eeeeee;
+
+    font-size:13px;
+
+}
+
+.page-row:last-child{
+
+    border-bottom:0;
+
+}
+
+.page-number{
+
+    width:65px;
+
+    flex-shrink:0;
+
+    font-weight:700;
+
+}
+
+.page-message{
+
+    flex:1;
+
+    color:#475467;
+
+}
+
+.badge{
+
+    padding:4px 8px;
+
+    border-radius:20px;
+
+    font-size:11px;
+
+    font-weight:700;
+
+}
+
+.badge.wait{
+
+    background:#eef2f6;
+
+    color:#667085;
+
+}
+
+.badge.process{
+
+    background:#fff4e5;
+
+    color:#b54708;
+
+}
+
+.badge.done{
+
+    background:#eaf8ef;
+
+    color:#16803c;
+
+}
+
+.badge.error{
+
+    background:#fff0f0;
+
+    color:#d92d20;
+
+}
+
+
+/* =========================================================
+   DOWNLOAD
+========================================================= */
+
+.download-box{
+
+    display:none;
+
+    margin-top:25px;
+
+    padding:20px;
+
+    text-align:center;
+
+    border:1px solid #b7ebc6;
+
+    border-radius:13px;
+
+    background:#effaf3;
+
+}
+
+.download-box h3{
+
+    margin:
+        0 0 6px;
+
+    color:#16713a;
+
+}
+
+.download-box p{
+
+    margin:0;
+
+    color:#475467;
+
+    font-size:13px;
+
+}
+
+.download-btn{
+
+    margin-top:15px;
+
+    padding:13px 24px;
+
+    border:0;
+
+    border-radius:10px;
+
+    background:#16803c;
+
+    color:#fff;
+
+    font-size:15px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+}
+
+.download-btn:hover{
+
+    background:#126b32;
+
+}
+
+
+/* =========================================================
+   ERROR
+========================================================= */
+
+.error-box{
+
+    display:none;
+
+    margin-top:20px;
+
+    padding:14px;
+
+    border:1px solid #ffc7c7;
+
+    border-radius:10px;
+
+    background:#fff1f1;
+
+    color:#b42318;
+
+    font-size:13px;
+
+    line-height:1.5;
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:650px){
+
+    .container{
+
+        width:96%;
+
+        margin:20px auto;
+
+    }
+
+    .card{
+
+        padding:20px;
+
+    }
+
+    .header h1{
+
+        font-size:24px;
+
+    }
+
+    .progress-title{
+
+        font-size:18px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<div class="card">
+
+
+<!-- =======================================================
+     HEADER
+======================================================= -->
+
+<div class="header">
+
+    <h1>
+        English PDF → Hindi PDF
+    </h1>
+
+    <p>
+        Translate your English PDF into Hindi while
+        keeping the original page dimensions, images,
+        tables and approximate text positions.
+    </p>
+
+</div>
+
+
+<!-- =======================================================
+     UPLOAD
+======================================================= -->
+
+<label
+    class="upload-box"
+    id="uploadBox"
+    for="pdfFile"
+>
+
+    <div class="upload-icon">
+        📄
+    </div>
+
+    <div class="upload-title">
+        Upload English PDF
+    </div>
+
+    <div class="upload-sub">
+        Click here or drag & drop your PDF
+    </div>
+
+    <input
+        id="pdfFile"
+        type="file"
+        accept="application/pdf"
+    >
+
+</label>
+
+
+<div
+    id="fileInfo"
+    class="file-info"
+>
+
+    <div
+        id="fileName"
+        class="file-name"
+    ></div>
+
+    <div
+        id="fileSize"
+        class="file-size"
+    ></div>
+
+</div>
+
+
+<!-- =======================================================
+     ENGINE INFORMATION
+======================================================= -->
+
+<div class="engine-box">
+
+    <div class="engine-title">
+        Open-source translation engine
+    </div>
+
+    <div>
+        NLLB-200 distilled 600M
+    </div>
+
+    <div>
+        English:
+        <b>eng_Latn</b>
+        →
+        Hindi:
+        <b>hin_Deva</b>
+    </div>
+
+    <div>
+        No Gemini API key required.
+    </div>
+
+    <div>
+        Translation runs locally in the browser after
+        the model has been downloaded and cached.
+    </div>
+
+</div>
+
+
+<!-- =======================================================
+     START
+======================================================= -->
+
+<button
+    id="startBtn"
+    class="start-btn"
+    disabled
+>
+
+    Start Processing
+
+</button>
+
+
+<!-- =======================================================
+     PROGRESS
+======================================================= -->
+
+<div
+    id="progressSection"
+    class="progress-section"
+>
+
+    <div class="progress-header">
+
+        <span class="progress-title">
+            Processing PDF
+        </span>
+
+        <span
+            id="progressPercent"
+            class="progress-percent"
+        >
+            0%
+        </span>
+
+    </div>
+
+
+    <div class="progress">
+
+        <div
+            id="progressBar"
+            class="progress-bar"
+        ></div>
+
+    </div>
+
+
+    <div
+        id="status"
+        class="status"
+    >
+        Preparing...
+    </div>
+
+
+    <div
+        id="pageList"
+        class="page-list"
+    ></div>
+
+</div>
+
+
+<!-- =======================================================
+     DOWNLOAD
+======================================================= -->
+
+<div
+    id="downloadBox"
+    class="download-box"
+>
+
+    <h3>
+        Hindi PDF Ready
+    </h3>
+
+    <p>
+        Your translated PDF has been generated successfully.
+    </p>
+
+    <button
+        id="downloadBtn"
+        class="download-btn"
+    >
+        Download Hindi PDF
+    </button>
+
+</div>
+
+
+<!-- =======================================================
+     ERROR
+======================================================= -->
+
+<div
+    id="errorBox"
+    class="error-box"
+></div>
+
+
+</div>
+
+
+<div
+    style="
+        text-align:center;
+        margin-top:20px;
+        color:#98a2b3;
+        font-size:12px;
+    "
+>
+
+    Open-source browser translation
+
+</div>
+
+
+<script type="module">
+
+
+/* =========================================================
+   IMPORT TRANSFORMERS.JS
+========================================================= */
+
+import {
+    pipeline,
+    env
+}
+from
+"https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1";
+
+
+/* =========================================================
+   CONFIGURATION
+========================================================= */
+
+env.allowLocalModels =
+    false;
+
+env.useBrowserCache =
+    true;
+
+
+/*
+    Open-source ONNX NLLB model.
+
+    Hugging Face documents this model for
+    Transformers.js browser translation.
+*/
+
+const MODEL =
+    "Xenova/nllb-200-distilled-600M";
+
+
+/* =========================================================
+   PDF.JS
+========================================================= */
+
+const pdfjsLib =
+    await import(
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs"
+    );
+
+
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs";
+
+
+/* =========================================================
+   PDF-LIB
+========================================================= */
+
+const {
+    PDFDocument
+} =
+window.PDFLib;
+
+
+/* =========================================================
+   GLOBAL VARIABLES
+========================================================= */
+
+let selectedFile =
+    null;
+
+let translator =
+    null;
+
+let generatedPdfBlob =
+    null;
+
+let processing =
+    false;
+
+
+/*
+    Translation cache.
+
+    If the same sentence/headline appears again,
+    it will not be translated again.
+*/
+
+const translationCache =
+    new Map();
+
+
+/* =========================================================
+   DOM ELEMENTS
+========================================================= */
+
+const uploadBox =
+document.getElementById(
+    "uploadBox"
+);
+
+const fileInput =
+document.getElementById(
+    "pdfFile"
+);
+
+const fileInfo =
+document.getElementById(
+    "fileInfo"
+);
+
+const fileName =
+document.getElementById(
+    "fileName"
+);
+
+const fileSize =
+document.getElementById(
+    "fileSize"
+);
+
+const startBtn =
+document.getElementById(
+    "startBtn"
+);
+
+const progressSection =
+document.getElementById(
+    "progressSection"
+);
+
+const progressBar =
+document.getElementById(
+    "progressBar"
+);
+
+const progressPercent =
+document.getElementById(
+    "progressPercent"
+);
+
+const status =
+document.getElementById(
+    "status"
+);
+
+const pageList =
+document.getElementById(
+    "pageList"
+);
+
+const downloadBox =
+document.getElementById(
+    "downloadBox"
+);
+
+const downloadBtn =
+document.getElementById(
+    "downloadBtn"
+);
+
+const errorBox =
+document.getElementById(
+    "errorBox"
+);
+
+
+/* =========================================================
+   HELPERS
+========================================================= */
+
+function formatBytes(
+    bytes
+){
+
+    if(
+        bytes === 0
+    ){
+
+        return "0 Bytes";
+
+    }
+
+
+    const units = [
+        "Bytes",
+        "KB",
+        "MB",
+        "GB"
+    ];
+
+
+    const index =
+        Math.floor(
+            Math.log(bytes) /
+            Math.log(1024)
+        );
+
+
+    return (
+        (
+            bytes /
+            Math.pow(
+                1024,
+                index
+            )
+        ).toFixed(2)
+        +
+        " "
+        +
+        units[index]
+    );
+
+}
+
+
+function sleep(
+    ms
+){
+
+    return new Promise(
+        resolve =>
+            setTimeout(
+                resolve,
+                ms
+            )
+    );
+
+}
+
+
+function showError(
+    message
+){
+
+    errorBox.style.display =
+        "block";
+
+    errorBox.textContent =
+        message;
+
+}
+
+
+function hideError(){
+
+    errorBox.style.display =
+        "none";
+
+    errorBox.textContent =
+        "";
+
+}
+
+
+/* =========================================================
+   PROGRESS
+========================================================= */
+
+function setProgress(
+    value,
+    message
+){
+
+    value =
+        Math.max(
+            0,
+            Math.min(
+                100,
+                value
+            )
+        );
+
+
+    progressBar.style.width =
+        value + "%";
+
+
+    progressPercent.textContent =
+        Math.round(value) + "%";
+
+
+    status.textContent =
+        message;
+
+}
+
+
+/* =========================================================
+   FILE SELECT
+========================================================= */
+
+fileInput.addEventListener(
+    "change",
+    function(){
+
+        if(
+            !this.files.length
+        ){
+
+            return;
+
+        }
+
+
+        selectFile(
+            this.files[0]
+        );
+
+    }
+);
+
+
+function selectFile(
+    file
+){
+
+    if(
+        file.type !==
+        "application/pdf"
+    ){
+
+        showError(
+            "Please select a valid PDF file."
+        );
+
+        return;
+
+    }
+
+
+    selectedFile =
+        file;
+
+
+    fileInfo.style.display =
+        "block";
+
+
+    fileName.textContent =
+        file.name;
+
+
+    fileSize.textContent =
+        formatBytes(
+            file.size
+        );
+
+
+    hideError();
+
+
+    updateStartButton();
+
+}
+
+
+/* =========================================================
+   DRAG DROP
+========================================================= */
+
+[
+    "dragenter",
+    "dragover"
+].forEach(
+    eventName => {
+
+        uploadBox.addEventListener(
+            eventName,
+            event => {
+
+                event.preventDefault();
+
+                uploadBox.classList.add(
+                    "drag"
+                );
+
+            }
+        );
+
+    }
+);
+
+
+[
+    "dragleave",
+    "drop"
+].forEach(
+    eventName => {
+
+        uploadBox.addEventListener(
+            eventName,
+            event => {
+
+                event.preventDefault();
+
+                uploadBox.classList.remove(
+                    "drag"
+                );
+
+            }
+        );
+
+    }
+);
+
+
+uploadBox.addEventListener(
+    "drop",
+    event => {
+
+        const file =
+            event.dataTransfer
+                .files[0];
+
+
+        if(file){
+
+            selectFile(
+                file
+            );
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   BUTTON STATE
+========================================================= */
+
+function updateStartButton(){
+
+    startBtn.disabled =
+        !selectedFile ||
+        processing;
+
+}
+
+
+/* =========================================================
+   PAGE STATUS LIST
+========================================================= */
+
+function createPageList(
+    total
+){
+
+    pageList.innerHTML =
+        "";
+
+
+    for(
+        let i=1;
+        i<=total;
+        i++
+    ){
+
+        const row =
+            document.createElement(
+                "div"
+            );
+
+
+        row.className =
+            "page-row";
+
+
+        row.innerHTML = `
+
+            <div class="page-number">
+                Page ${i}
+            </div>
+
+            <div
+                class="page-message"
+                id="message-${i}"
+            >
+                Waiting...
+            </div>
+
+            <div
+                class="badge wait"
+                id="badge-${i}"
+            >
+                Waiting
+            </div>
+
+        `;
+
+
+        pageList.appendChild(
+            row
+        );
+
+    }
+
+}
+
+
+function updatePage(
+    number,
+    message,
+    state
+){
+
+    const messageElement =
+        document.getElementById(
+            "message-" +
+            number
+        );
+
+
+    const badgeElement =
+        document.getElementById(
+            "badge-" +
+            number
+        );
+
+
+    if(
+        messageElement
+    ){
+
+        messageElement.textContent =
+            message;
+
+    }
+
+
+    if(
+        badgeElement
+    ){
+
+        badgeElement.className =
+            "badge " +
+            state;
+
+
+        if(
+            state ===
+            "process"
+        ){
+
+            badgeElement.textContent =
+                "Processing";
+
+        }
+        else if(
+            state ===
+            "done"
+        ){
+
+            badgeElement.textContent =
+                "Done";
+
+        }
+        else if(
+            state ===
+            "error"
+        ){
+
+            badgeElement.textContent =
+                "Error";
+
+        }
+        else{
+
+            badgeElement.textContent =
+                "Waiting";
+
+        }
+
+    }
+
+}
+
+
+/* =========================================================
+   LOAD TRANSLATION MODEL
+========================================================= */
+
+async function loadTranslator(){
+
+    if(
+        translator
+    ){
+
+        return translator;
+
+    }
+
+
+    setProgress(
+        10,
+        "Downloading open-source translation model..."
+    );
+
+
+    translator =
+        await pipeline(
+            "translation",
+            MODEL,
+            {
+
+                /*
+                   q8 is the normal CPU/WASM
+                   quantized mode and reduces
+                   browser memory/download cost.
+                */
+
+                dtype:
+                    "q8",
+
+                /*
+                   Use WebGPU when explicitly
+                   available, otherwise default
+                   browser execution.
+                */
+
+                device:
+                    "wasm",
+
+                progress_callback:
+                    info => {
+
+                        if(
+                            info.status ===
+                            "progress_total"
+                        ){
+
+                            const modelProgress =
+                                Number(
+                                    info.progress ||
+                                    0
+                                );
+
+
+                            /*
+                               Model loading occupies
+                               10% -> 35%.
+                            */
+
+                            const value =
+                                10 +
+                                (
+                                    modelProgress /
+                                    100
+                                ) *
+                                25;
+
+
+                            setProgress(
+                                value,
+                                "Downloading translation model..."
+                            );
+
+                        }
+
+                    }
+
+            }
+        );
+
+
+    setProgress(
+        35,
+        "Translation model ready."
+    );
+
+
+    return translator;
+
+}
+
+
+/* =========================================================
+   EXTRACT TEXT ITEMS
+========================================================= */
+
+async function extractTextItems(
+    page
+){
+
+    const content =
+        await page.getTextContent({
+
+            normalizeWhitespace:
+                true
+
+        });
+
+
+    const items =
+        content.items || [];
+
+
+    const result = [];
+
+
+    for(
+        const item
+        of items
+    ){
+
+        if(
+            !item.str ||
+            !item.str.trim()
+        ){
+
+            continue;
+
+        }
+
+
+        const transform =
+            item.transform;
+
+
+        result.push({
+
+            text:
+                item.str.trim(),
+
+            x:
+                transform[4],
+
+            y:
+                transform[5],
+
+            width:
+                item.width ||
+                0,
+
+            height:
+                item.height ||
+                Math.abs(
+                    transform[3]
+                ),
+
+            fontSize:
+                Math.max(
+                    5,
+                    Math.abs(
+                        transform[3]
+                    )
+                ),
+
+            fontName:
+                item.fontName ||
+                ""
+
+        });
+
+    }
+
+
+    return result;
+
+}
+
+
+/* =========================================================
+   GROUP TEXT INTO LINES
+========================================================= */
+
+function groupIntoLines(
+    items
+){
+
+    const sorted =
+        [...items].sort(
+            (a,b) => {
+
+                const yd =
+                    b.y -
+                    a.y;
+
+
+                if(
+                    Math.abs(yd) >
+                    3
+                ){
+
+                    return yd;
+
+                }
+
+
+                return a.x -
+                    b.x;
+
+            }
+        );
+
+
+    const lines = [];
+
+
+    for(
+        const item
+        of sorted
+    ){
+
+        let target =
+            null;
+
+
+        for(
+            const line
+            of lines
+        ){
+
+            const tolerance =
+                Math.max(
+                    3,
+                    item.fontSize *
+                    .5
+                );
+
+
+            if(
+                Math.abs(
+                    line.y -
+                    item.y
+                ) <=
+                tolerance
+            ){
+
+                target =
+                    line;
+
+                break;
+
+            }
+
+        }
+
+
+        if(
+            !target
+        ){
+
+            target = {
+
+                x:
+                    item.x,
+
+                y:
+                    item.y,
+
+                width:
+                    item.width,
+
+                height:
+                    item.height,
+
+                fontSize:
+                    item.fontSize,
+
+                fontName:
+                    item.fontName,
+
+                items:[]
+
+            };
+
+
+            lines.push(
+                target
+            );
+
+        }
+
+
+        target.items.push(
+            item
+        );
+
+
+        target.x =
+            Math.min(
+                target.x,
+                item.x
+            );
+
+
+        target.width =
+            Math.max(
+                target.width,
+                (
+                    item.x +
+                    item.width
+                ) -
+                target.x
+            );
+
+
+        target.height =
+            Math.max(
+                target.height,
+                item.height
+            );
+
+
+        target.fontSize =
+            Math.max(
+                target.fontSize,
+                item.fontSize
+            );
+
+    }
+
+
+    for(
+        const line
+        of lines
+    ){
+
+        line.items.sort(
+            (a,b) =>
+                a.x -
+                b.x
+        );
+
+
+        line.text =
+            line.items
+                .map(
+                    item =>
+                        item.text
+                )
+                .join(" ")
+                .replace(
+                    /\s+/g,
+                    " "
+                )
+                .trim();
+
+    }
+
+
+    return lines.sort(
+        (a,b) =>
+            b.y -
+            a.y
+    );
+
+}
+
+
+/* =========================================================
+   GROUP LINES INTO SMALL BLOCKS
+========================================================= */
+
+function groupIntoBlocks(
+    lines
+){
+
+    const blocks = [];
+
+
+    let current =
+        null;
+
+
+    for(
+        const line
+        of lines
+    ){
+
+        if(
+            !current
+        ){
+
+            current = {
+
+                lines:[
+                    line
+                ],
+
+                x:
+                    line.x,
+
+                y:
+                    line.y,
+
+                width:
+                    line.width,
+
+                height:
+                    line.height,
+
+                fontSize:
+                    line.fontSize,
+
+                fontName:
+                    line.fontName
+
+            };
+
+            continue;
+
+        }
+
+
+        const previous =
+            current.lines[
+                current.lines.length - 1
+            ];
+
+
+        const gap =
+            Math.abs(
+                previous.y -
+                line.y
+            );
+
+
+        /*
+           Do not create enormous translation
+           blocks.
+        */
+
+        const join =
+            gap <=
+            Math.max(
+                18,
+                line.fontSize *
+                1.7
+            );
+
+
+        const currentLength =
+            current.lines
+                .map(
+                    x =>
+                        x.text
+                )
+                .join(" ")
+                .length;
+
+
+        if(
+            join &&
+            currentLength < 700
+        ){
+
+            current.lines.push(
+                line
+            );
+
+
+            current.x =
+                Math.min(
+                    current.x,
+                    line.x
+                );
+
+
+            current.width =
+                Math.max(
+                    current.width,
+                    line.width
+                );
+
+
+            current.height =
+                Math.max(
+                    current.height,
+                    (
+                        current.y -
+                        line.y
+                    ) +
+                    line.height
+                );
+
+
+            current.fontSize =
+                Math.max(
+                    current.fontSize,
+                    line.fontSize
+                );
+
+        }
+        else{
+
+            current.text =
+                current.lines
+                    .map(
+                        x =>
+                            x.text
+                    )
+                    .join("\n");
+
+
+            blocks.push(
+                current
+            );
+
+
+            current = {
+
+                lines:[
+                    line
+                ],
+
+                x:
+                    line.x,
+
+                y:
+                    line.y,
+
+                width:
+                    line.width,
+
+                height:
+                    line.height,
+
+                fontSize:
+                    line.fontSize,
+
+                fontName:
+                    line.fontName
+
+            };
+
+        }
+
+    }
+
+
+    if(
+        current
+    ){
+
+        current.text =
+            current.lines
+                .map(
+                    x =>
+                        x.text
+                )
+                .join("\n");
+
+
+        blocks.push(
+            current
+        );
+
+    }
+
+
+    return blocks;
+
+}
+
+
+/* =========================================================
+   TRANSLATE ONE BLOCK
+========================================================= */
+
+async function translateText(
+    text
+){
+
+    const clean =
+        text.trim();
+
+
+    if(
+        !clean
+    ){
+
+        return "";
+
+    }
+
+
+    /*
+       Avoid duplicate translations.
+    */
+
+    if(
+        translationCache.has(
+            clean
+        )
+    ){
+
+        return translationCache.get(
+            clean
+        );
+
+    }
+
+
+    const result =
+        await translator(
+            clean,
+            {
+
+                src_lang:
+                    "eng_Latn",
+
+                tgt_lang:
+                    "hin_Deva",
+
+                max_new_tokens:
+                    512,
+
+                num_beams:
+                    2
+
+            }
+        );
+
+
+    const translated =
+        result?.[0]
+            ?.translation_text;
+
+
+    if(
+        !translated
+    ){
+
+        throw new Error(
+            "Translation model returned empty text."
+        );
+
+    }
+
+
+    const output =
+        translated.trim();
+
+
+    translationCache.set(
+        clean,
+        output
+    );
+
+
+    return output;
+
+}
+
+
+/* =========================================================
+   TRANSLATE BLOCKS
+========================================================= */
+
+async function translateBlocks(
+    blocks
+){
+
+    const result = [];
+
+
+    for(
+        let i=0;
+        i<blocks.length;
+        i++
+    ){
+
+        const block =
+            blocks[i];
+
+
+        const hindi =
+            await translateText(
+                block.text
+            );
+
+
+        result.push({
+
+            ...block,
+
+            hindi
+
+        });
+
+
+        /*
+           Allow progress UI to update.
+        */
+
+        await sleep(
+            5
+        );
+
+    }
+
+
+    return result;
+
+}
+
+
+/* =========================================================
+   RENDER ORIGINAL PDF PAGE
+========================================================= */
+
+async function renderOriginalPage(
+    page,
+    scale
+){
+
+    const viewport =
+        page.getViewport({
+            scale
+        });
+
+
+    const canvas =
+        document.createElement(
+            "canvas"
+        );
+
+
+    canvas.width =
+        Math.ceil(
+            viewport.width
+        );
+
+
+    canvas.height =
+        Math.ceil(
+            viewport.height
+        );
+
+
+    const ctx =
+        canvas.getContext(
+            "2d",
+            {
+                alpha:false
+            }
+        );
+
+
+    await page.render({
+
+        canvasContext:
+            ctx,
+
+        viewport:
+
+            viewport,
+
+        background:
+            "#ffffff"
+
+    }).promise;
+
+
+    return {
+
+        canvas,
+
+        viewport
+
+    };
+
+}
+
+
+/* =========================================================
+   GET AVERAGE BACKGROUND COLOR
+========================================================= */
+
+function getBackgroundColor(
+    canvas,
+    x,
+    y,
+    width,
+    height
+){
+
+    const ctx =
+        canvas.getContext(
+            "2d"
+        );
+
+
+    const points = [
+
+        [
+            x - 4,
+            y - 4
+        ],
+
+        [
+            x + width + 4,
+            y - 4
+        ],
+
+        [
+            x - 4,
+            y + height + 4
+        ],
+
+        [
+            x + width + 4,
+            y + height + 4
+        ]
+
+    ];
+
+
+    let r = 0;
+    let g = 0;
+    let b = 0;
+    let count = 0;
+
+
+    for(
+        const point
+        of points
+    ){
+
+        const px =
+            Math.max(
+                0,
+                Math.min(
+                    canvas.width - 1,
+                    Math.round(
+                        point[0]
+                    )
+                )
+            );
+
+
+        const py =
+            Math.max(
+                0,
+                Math.min(
+                    canvas.height - 1,
+                    Math.round(
+                        point[1]
+                    )
+                )
+            );
+
+
+        const data =
+            ctx.getImageData(
+                px,
+                py,
+                1,
+                1
+            ).data;
+
+
+        r += data[0];
+
+        g += data[1];
+
+        b += data[2];
+
+        count++;
+
+    }
+
+
+    return {
+
+        r:
+            Math.round(
+                r / count
+            ),
+
+        g:
+            Math.round(
+                g / count
+            ),
+
+        b:
+            Math.round(
+                b / count
+            )
+
+    };
+
+}
+
+
+/* =========================================================
+   ERASE ENGLISH TEXT
+========================================================= */
+
+function eraseEnglishText(
+    canvas,
+    blocks,
+    scale
+){
+
+    const ctx =
+        canvas.getContext(
+            "2d"
+        );
+
+
+    for(
+        const block
+        of blocks
+    ){
+
+        const x =
+            block.x *
+            scale;
+
+
+        const width =
+            Math.max(
+                10,
+                block.width *
+                scale
+            );
+
+
+        const height =
+            Math.max(
+                block.height *
+                scale,
+                block.fontSize *
+                scale *
+                1.35
+            );
+
+
+        /*
+           PDF coordinate:
+
+           bottom-left
+
+           Canvas coordinate:
+
+           top-left
+        */
+
+        const y =
+            canvas.height -
+            (
+                block.y *
+                scale
+            ) -
+            height;
+
+
+        const paddingX =
+            Math.max(
+                2,
+                block.fontSize *
+                scale *
+                .10
+            );
+
+
+        const paddingY =
+            Math.max(
+                2,
+                block.fontSize *
+                scale *
+                .12
+            );
+
+
+        const rx =
+            Math.max(
+                0,
+                x -
+                paddingX
+            );
+
+
+        const ry =
+            Math.max(
+                0,
+                y -
+                paddingY
+            );
+
+
+        const rw =
+            Math.min(
+                canvas.width -
+                rx,
+                width +
+                paddingX * 2
+            );
+
+
+        const rh =
+            Math.min(
+                canvas.height -
+                ry,
+                height +
+                paddingY * 2
+            );
+
+
+        /*
+           Get surrounding background.
+
+           This avoids needing a Hindi font
+           embedded in the PDF.
+        */
+
+        const bg =
+            getBackgroundColor(
+                canvas,
+                rx,
+                ry,
+                rw,
+                rh
+            );
+
+
+        ctx.fillStyle =
+            `rgb(
+                ${bg.r},
+                ${bg.g},
+                ${bg.b}
+            )`;
+
+
+        ctx.fillRect(
+            rx,
+            ry,
+            rw,
+            rh
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   WRAP HINDI TEXT ON CANVAS
+========================================================= */
+
+function wrapCanvasText(
+    ctx,
+    text,
+    maxWidth
+){
+
+    const lines = [];
+
+
+    const paragraphs =
+        text.split(
+            /\n/
+        );
+
+
+    for(
+        const paragraph
+        of paragraphs
+    ){
+
+        if(
+            !paragraph.trim()
+        ){
+
+            lines.push("");
+
+            continue;
+
+        }
+
+
+        /*
+           Hindi words are separated by spaces,
+           so normal wrapping works.
+        */
+
+        const words =
+            paragraph
+                .trim()
+                .split(
+                    /\s+/
+                );
+
+
+        let line =
+            "";
+
+
+        for(
+            const word
+            of words
+        ){
+
+            const candidate =
+                line
+                ? line +
+                  " " +
+                  word
+                : word;
+
+
+            const width =
+                ctx.measureText(
+                    candidate
+                ).width;
+
+
+            if(
+                width >
+                maxWidth &&
+                line
+            ){
+
+                lines.push(
+                    line
+                );
+
+
+                line =
+                    word;
+
+            }
+            else{
+
+                line =
+                    candidate;
+
+            }
+
+        }
+
+
+        if(
+            line
+        ){
+
+            lines.push(
+                line
+            );
+
+        }
+
+    }
+
+
+    return lines;
+
+}
+
+
+/* =========================================================
+   DRAW HINDI ON CANVAS
+========================================================= */
+
+function drawHindiOnCanvas(
+    canvas,
+    block,
+    scale
+){
+
+    if(
+        !block.hindi
+    ){
+
+        return;
+
+    }
+
+
+    const ctx =
+        canvas.getContext(
+            "2d"
+        );
+
+
+    /*
+       Original English font size
+       in PDF points.
+    */
+
+    let fontSize =
+        Math.max(
+            6,
+            block.fontSize *
+            scale *
+            .84
+        );
+
+
+    const maxWidth =
+        Math.max(
+            20,
+            block.width *
+            scale
+        );
+
+
+    const maxHeight =
+        Math.max(
+            block.height *
+            scale,
+            fontSize *
+            1.25
+        );
+
+
+    /*
+       Try fitting Hindi into original
+       text box.
+    */
+
+    let lines;
+
+
+    for(
+        let attempt=0;
+        attempt<20;
+        attempt++
+    ){
+
+        ctx.font =
+            `${
+                Math.round(
+                    fontSize
+                )
+            }px
+             "Noto Sans Devanagari",
+             "Nirmala UI",
+             "Mangal",
+             "Kohinoor Devanagari",
+             sans-serif`;
+
+
+        lines =
+            wrapCanvasText(
+                ctx,
+                block.hindi,
+                maxWidth
+            );
+
+
+        const lineHeight =
+            fontSize *
+            1.18;
+
+
+        const totalHeight =
+            lines.length *
+            lineHeight;
+
+
+        if(
+            totalHeight <=
+            maxHeight ||
+            fontSize <= 7
+        ){
+
+            break;
+
+        }
+
+
+        fontSize -=
+            .6;
+
+    }
+
+
+    /*
+       Convert PDF y coordinate to canvas y.
+    */
+
+    const x =
+        block.x *
+        scale;
+
+
+    const blockHeight =
+        Math.max(
+            block.height *
+            scale,
+            fontSize *
+            1.2
+        );
+
+
+    const y =
+        canvas.height -
+        (
+            block.y *
+            scale
+        ) -
+        blockHeight;
+
+
+    /*
+       Detect bold-ish original font.
+    */
+
+    const isBold =
+        /bold|black|heavy/i.test(
+            block.fontName ||
+            ""
+        );
+
+
+    ctx.font =
+        `${isBold ? "700" : "400"}
+         ${Math.round(fontSize)}px
+         "Noto Sans Devanagari",
+         "Nirmala UI",
+         "Mangal",
+         "Kohinoor Devanagari",
+         sans-serif`;
+
+
+    ctx.fillStyle =
+        "#111111";
+
+
+    ctx.textBaseline =
+        "top";
+
+
+    const lineHeight =
+        fontSize *
+        1.18;
+
+
+    let currentY =
+        y;
+
+
+    for(
+        const line
+        of lines
+    ){
+
+        if(
+            currentY >
+            canvas.height
+        ){
+
+            break;
+
+        }
+
+
+        if(
+            line.trim()
+        ){
+
+            ctx.fillText(
+                line,
+                x,
+                currentY,
+                maxWidth
+            );
+
+        }
+
+
+        currentY +=
+            lineHeight;
+
+    }
+
+}
+
+
+/* =========================================================
+   CANVAS → JPEG BYTES
+========================================================= */
+
+function canvasToJpegBytes(
+    canvas
+){
+
+    const dataURL =
+        canvas.toDataURL(
+            "image/jpeg",
+            .94
+        );
+
+
+    const base64 =
+        dataURL.split(
+            ","
+        )[1];
+
+
+    const binary =
+        atob(base64);
+
+
+    const bytes =
+        new Uint8Array(
+            binary.length
+        );
+
+
+    for(
+        let i=0;
+        i<binary.length;
+        i++
+    ){
+
+        bytes[i] =
+            binary.charCodeAt(
+                i
+            );
+
+    }
+
+
+    return bytes;
+
+}
+
+
+/* =========================================================
+   PROCESS PAGE
+========================================================= */
+
+async function processPage(
+    pdf,
+    pageNumber
+){
+
+    const page =
+        await pdf.getPage(
+            pageNumber
+        );
+
+
+    updatePage(
+        pageNumber,
+        "Extracting text and coordinates...",
+        "process"
+    );
+
+
+    const items =
+        await extractTextItems(
+            page
+        );
+
+
+    /*
+       Scanned/image-only page.
+    */
+
+    if(
+        !items.length
+    ){
+
+        updatePage(
+            pageNumber,
+            "No selectable text. Original page will be preserved.",
+            "done"
+        );
+
+
+        return {
+
+            page,
+
+            blocks:[]
+
+        };
+
+    }
+
+
+    const lines =
+        groupIntoLines(
+            items
+        );
+
+
+    const blocks =
+        groupIntoBlocks(
+            lines
+        );
+
+
+    updatePage(
+        pageNumber,
+        `${blocks.length} text blocks found. Translating...`,
+        "process"
+    );
+
+
+    const translated =
+        await translateBlocks(
+            blocks
+        );
+
+
+    updatePage(
+        pageNumber,
+        `${translated.length} blocks translated.`,
+        "done"
+    );
+
+
+    return {
+
+        page,
+
+        blocks:
+            translated
+
+    };
+
+}
+
+
+/* =========================================================
+   CREATE FINAL PDF
+========================================================= */
+
+async function createFinalPDF(
+    processedPages
+){
+
+    const pdf =
+        await PDFDocument.create();
+
+
+    /*
+       Render at high resolution.
+
+       Important:
+
+       NO external Hindi font is required.
+
+       Hindi is rendered by the browser canvas.
+    */
+
+    const scale =
+        1.8;
+
+
+    for(
+        let i=0;
+        i<processedPages.length;
+        i++
+    ){
+
+        const item =
+            processedPages[i];
+
+
+        const page =
+            item.page;
+
+
+        /*
+           Render original PDF page.
+        */
+
+        const rendered =
+            await renderOriginalPage(
+                page,
+                scale
+            );
+
+
+        const canvas =
+            rendered.canvas;
+
+
+        /*
+           Cover English text.
+        */
+
+        if(
+            item.blocks.length
+        ){
+
+            eraseEnglishText(
+                canvas,
+                item.blocks,
+                scale
+            );
+
+        }
+
+
+        /*
+           Draw translated Hindi in
+           approximately the same coordinates.
+        */
+
+        for(
+            const block
+            of item.blocks
+        ){
+
+            drawHindiOnCanvas(
+                canvas,
+                block,
+                scale
+            );
+
+        }
+
+
+        /*
+           Convert complete page to image.
+        */
+
+        const jpegBytes =
+            canvasToJpegBytes(
+                canvas
+            );
+
+
+        const image =
+            await pdf.embedJpg(
+                jpegBytes
+            );
+
+
+        /*
+           EXACT original PDF page size.
+        */
+
+        const originalViewport =
+            page.getViewport({
+                scale:1
+            });
+
+
+        const outputPage =
+            pdf.addPage(
+                [
+                    originalViewport.width,
+                    originalViewport.height
+                ]
+            );
+
+
+        outputPage.drawImage(
+            image,
+            {
+
+                x:0,
+
+                y:0,
+
+                width:
+                    originalViewport.width,
+
+                height:
+                    originalViewport.height
+
+            }
+        );
+
+
+        /*
+           Give browser time to update.
+        */
+
+        await sleep(
+            5
+        );
+
+    }
+
+
+    return pdf.save({
+        useObjectStreams:
+            true
+    });
+
+}
+
+
+/* =========================================================
+   START PROCESSING
+========================================================= */
+
+startBtn.addEventListener(
+    "click",
+    async function(){
+
+        if(
+            processing ||
+            !selectedFile
+        ){
+
+            return;
+
+        }
+
+
+        processing =
+            true;
+
+
+        updateStartButton();
+
+
+        hideError();
+
+
+        downloadBox.style.display =
+            "none";
+
+
+        generatedPdfBlob =
+            null;
+
+
+        progressSection.style.display =
+            "block";
+
+
+        pageList.innerHTML =
+            "";
+
+
+        translationCache.clear();
+
+
+        try{
+
+            /* ==========================================
+               STEP 1
+            ========================================== */
+
+            setProgress(
+                2,
+                "Reading PDF..."
+            );
+
+
+            const buffer =
+                await selectedFile.arrayBuffer();
+
+
+            const pdf =
+                await pdfjsLib
+                    .getDocument({
+                        data:
+                            buffer
+                    })
+                    .promise;
+
+
+            const totalPages =
+                pdf.numPages;
+
+
+            createPageList(
+                totalPages
+            );
+
+
+            setProgress(
+                5,
+                `${totalPages} pages detected.`
+            );
+
+
+            /* ==========================================
+               STEP 2
+               MODEL
+            ========================================== */
+
+            await loadTranslator();
+
+
+            /* ==========================================
+               STEP 3
+               PAGES
+            ========================================== */
+
+            const processedPages =
+                [];
+
+
+            for(
+                let pageNumber=1;
+                pageNumber<=totalPages;
+                pageNumber++
+            ){
+
+                /*
+                   PDF page processing:
+                   35% → 88%
+                */
+
+                const percent =
+                    35 +
+                    (
+                        pageNumber /
+                        totalPages
+                    ) *
+                    53;
+
+
+                setProgress(
+                    percent,
+                    `Processing page ${pageNumber} of ${totalPages}...`
+                );
+
+
+                try{
+
+                    const result =
+                        await processPage(
+                            pdf,
+                            pageNumber
+                        );
+
+
+                    processedPages.push(
+                        result
+                    );
+
+
+                }catch(error){
+
+                    updatePage(
+                        pageNumber,
+                        error.message,
+                        "error"
+                    );
+
+
+                    throw error;
+
+                }
+
+
+                await sleep(
+                    10
+                );
+
+            }
+
+
+            /* ==========================================
+               STEP 4
+               PDF GENERATION
+            ========================================== */
+
+            setProgress(
+                90,
+                "Creating Hindi PDF..."
+            );
+
+
+            const bytes =
+                await createFinalPDF(
+                    processedPages
+                );
+
+
+            generatedPdfBlob =
+                new Blob(
+                    [
+                        bytes
+                    ],
+                    {
+                        type:
+                            "application/pdf"
+                    }
+                );
+
+
+            /* ==========================================
+               COMPLETE
+            ========================================== */
+
+            setProgress(
+                100,
+                "Processing completed successfully."
+            );
+
+
+            downloadBox.style.display =
+                "block";
+
+
+        }catch(error){
+
+            console.error(
+                error
+            );
+
+
+            setProgress(
+                0,
+                "Processing failed."
+            );
+
+
+            showError(
+                error?.message ||
+                "Unable to process the PDF."
+            );
+
+        }
+
+
+        processing =
+            false;
+
+
+        updateStartButton();
+
+    }
+);
+
+
+/* =========================================================
+   DOWNLOAD
+========================================================= */
+
+downloadBtn.addEventListener(
+    "click",
+    function(){
+
+        if(
+            !generatedPdfBlob
+        ){
+
+            return;
+
+        }
+
+
+        const url =
+            URL.createObjectURL(
+                generatedPdfBlob
+            );
+
+
+        const link =
+            document.createElement(
+                "a"
+            );
+
+
+        link.href =
+            url;
+
+
+        link.download =
+            selectedFile.name
+                .replace(
+                    /\.pdf$/i,
+                    ""
+                )
+            +
+            "_Hindi.pdf";
+
+
+        document.body.appendChild(
+            link
+        );
+
+
+        link.click();
+
+
+        link.remove();
+
+
+        setTimeout(
+            () => {
+
+                URL.revokeObjectURL(
+                    url
+                );
+
+            },
+            3000
+        );
+
+    }
+);
+
+
+/* =========================================================
+   INITIAL STATE
+========================================================= */
+
+updateStartButton();
+
+</script>
+
+</body>
+
+</html>
