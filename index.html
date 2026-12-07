@@ -7,7 +7,12 @@
 
 <meta
     name="viewport"
-    content="width=device-width, initial-scale=1.0"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+>
+
+<meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)"
+
 >
 
 <title>
@@ -37,9 +42,74 @@
 <style>
 
 /* =========================================================
+   DESIGN TOKENS  (DESIGN.md · ChatGPT mobile monochrome)
+========================================================= */
+:root{
+    --primary:#0d0d0d;
+    --on-primary:#ffffff;
+    --canvas:#fcfcfc;
+    --surface:#ffffff;
+    --secondary:#f3f3f3;
+    --ink:#0d0d0d;
+    --ink-secondary:#5d5d5d;
+    --border:#e8e8e8;
+    --control:#f3f3f3;
+
+    --info:#0285ff;
+    --success:#00a240;
+    --danger:#e02e2a;
+    --warning:#e25507;
+
+    --radius-sm:6px;
+    --radius-md:8px;
+    --radius-lg:10px;
+    --radius-xl:12px;
+    --radius-2xl:16px;
+    --radius-full:9999px;
+
+    --sp-xs:4px;
+    --sp-sm:8px;
+    --sp-md:12px;
+    --sp-lg:16px;
+    --sp-xl:20px;
+    --sp-2xl:24px;
+    --sp-3xl:32px;
+
+    --ease:cubic-bezier(.2,0,0,1);
+    color-scheme:light;
+}
+
+:root[data-theme="dark"]{
+    --primary:#ffffff;
+    --on-primary:#0d0d0d;
+    --canvas:#000000;
+    --surface:#212121;
+    --secondary:#414141;
+    --ink:#ffffff;
+    --ink-secondary:#cdcdcd;
+    --border:#414141;
+    --control:#414141;
+    color-scheme:dark;
+}
+
+@media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+        --primary:#ffffff;
+        --on-primary:#0d0d0d;
+        --canvas:#000000;
+        --surface:#212121;
+        --secondary:#414141;
+        --ink:#ffffff;
+        --ink-secondary:#cdcdcd;
+        --border:#414141;
+        --control:#414141;
+        color-scheme:dark;
+    }
+}
+
+/* =========================================================
    GLOBAL
 ========================================================= */
-
 *{
     box-sizing:border-box;
 }
@@ -52,605 +122,666 @@ body{
 }
 
 body{
-
     font-family:
-        Arial,
-        Helvetica,
+        system-ui,
+        -apple-system,
+        "SF Pro Text",
+        Roboto,
+        "Segoe UI",
+        "Noto Sans",
+        "Noto Sans Devanagari",
         sans-serif;
-
-    background:#f4f6f9;
-
-    color:#172033;
-
+    font-size:16px;
+    line-height:24px;
+    background:var(--canvas);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    -webkit-tap-highlight-color:transparent;
+    transition:
+        background-color .2s var(--ease),
+        color .2s var(--ease);
 }
 
+button{
+    font:inherit;
+}
+
+:focus-visible{
+    outline:2px solid var(--info);
+    outline-offset:2px;
+}
+
+.sr-only{
+    position:absolute;
+    width:1px;
+    height:1px;
+    overflow:hidden;
+    clip:rect(0 0 0 0);
+    white-space:nowrap;
+}
+
+/* =========================================================
+   TOP APP BAR
+========================================================= */
+.toolbar{
+    position:sticky;
+    top:0;
+    z-index:10;
+    height:56px;
+    padding:
+        0 var(--sp-sm)
+        0 var(--sp-lg);
+    padding-top:env(safe-area-inset-top);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:var(--canvas);
+    border-bottom:1px solid var(--border);
+}
+
+.toolbar-title{
+    display:flex;
+    align-items:center;
+    gap:var(--sp-sm);
+    font-size:16px;
+    font-weight:600;
+    line-height:24px;
+}
+
+.toolbar-logo{
+    width:28px;
+    height:28px;
+    border-radius:var(--radius-full);
+    background:var(--primary);
+    color:var(--on-primary);
+    display:grid;
+    place-items:center;
+}
+
+.icon-button{
+    width:48px;
+    height:48px;
+    border:0;
+    border-radius:var(--radius-full);
+    background:transparent;
+    color:var(--ink);
+    display:grid;
+    place-items:center;
+    cursor:pointer;
+    transition:background-color .15s var(--ease);
+}
+
+.icon-button:hover{
+    background:var(--secondary);
+}
+
+.icon-button:active{
+    background:var(--border);
+}
+
+.icon-button svg{
+    width:22px;
+    height:22px;
+}
+
+.icon-sun{ display:none; }
+:root[data-theme="dark"] .icon-sun{ display:block; }
+:root[data-theme="dark"] .icon-moon{ display:none; }
 
 /* =========================================================
    CONTAINER
 ========================================================= */
-
 .container{
-
-    width:
-        min(1000px,94%);
-
-    margin:
-        35px auto;
-
+    width:100%;
+    max-width:720px;
+    margin:0 auto;
+    padding:
+        var(--sp-2xl)
+        var(--sp-lg)
+        calc(var(--sp-3xl) + env(safe-area-inset-bottom));
 }
-
 
 /* =========================================================
    CARD
 ========================================================= */
-
 .card{
-
-    background:#ffffff;
-
-    border-radius:20px;
-
-    padding:30px;
-
-    box-shadow:
-        0 12px 40px
-        rgba(0,0,0,.08);
-
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius-2xl);
+    padding:var(--sp-2xl);
 }
-
 
 /* =========================================================
    HEADER
 ========================================================= */
-
 .header{
-
-    text-align:center;
-
-    margin-bottom:28px;
-
+    margin-bottom:var(--sp-2xl);
 }
 
 .header h1{
-
     margin:0;
-
-    font-size:30px;
-
-    line-height:1.25;
-
+    font-size:32px;
+    font-weight:500;
+    line-height:40px;
+    letter-spacing:-0.8px;
 }
 
 .header p{
-
-    max-width:760px;
-
-    margin:10px auto 0;
-
-    color:#667085;
-
-    line-height:1.6;
-
+    margin:var(--sp-sm) 0 0;
+    color:var(--ink-secondary);
+    font-size:16px;
+    line-height:24px;
 }
-
 
 /* =========================================================
    UPLOAD
 ========================================================= */
-
 .upload-box{
-
     display:block;
-
-    border:2px dashed #cbd5e1;
-
-    border-radius:16px;
-
-    padding:40px 20px;
-
+    border:1px dashed var(--ink-secondary);
+    border-radius:var(--radius-2xl);
+    padding:var(--sp-3xl) var(--sp-xl);
     text-align:center;
-
     cursor:pointer;
-
-    background:#fafbfc;
-
-    transition:.2s;
-
+    background:var(--canvas);
+    transition:
+        background-color .2s var(--ease),
+        border-color .2s var(--ease);
 }
 
 .upload-box:hover{
-
-    border-color:#ff7a00;
-
-    background:#fff8f0;
-
+    background:var(--secondary);
 }
 
 .upload-box.drag{
+    border-style:solid;
+    border-color:var(--primary);
+    background:var(--secondary);
+}
 
-    border-color:#ff7a00;
-
-    background:#fff4e5;
-
+.upload-box:focus-within{
+    outline:2px solid var(--info);
+    outline-offset:2px;
 }
 
 .upload-box input{
-
-    display:none;
-
+    position:absolute;
+    width:1px;
+    height:1px;
+    opacity:0;
 }
 
 .upload-icon{
+    width:48px;
+    height:48px;
+    margin:0 auto var(--sp-md);
+    border-radius:var(--radius-full);
+    background:var(--secondary);
+    color:var(--ink);
+    display:grid;
+    place-items:center;
+}
 
-    font-size:48px;
-
-    margin-bottom:10px;
-
+.upload-icon svg{
+    width:24px;
+    height:24px;
 }
 
 .upload-title{
-
-    font-size:18px;
-
-    font-weight:700;
-
+    font-size:16px;
+    font-weight:600;
+    line-height:24px;
 }
 
 .upload-sub{
-
-    margin-top:8px;
-
-    color:#667085;
-
+    margin-top:var(--sp-xs);
+    color:var(--ink-secondary);
     font-size:14px;
-
+    line-height:20px;
 }
-
 
 /* =========================================================
    FILE INFO
 ========================================================= */
-
 .file-info{
-
     display:none;
-
-    margin-top:15px;
-
-    padding:13px;
-
-    border:1px solid #e2e8f0;
-
-    border-radius:10px;
-
-    background:#f8fafc;
-
+    margin-top:var(--sp-md);
+    padding:var(--sp-md) var(--sp-lg);
+    border:1px solid var(--border);
+    border-radius:var(--radius-xl);
+    background:var(--secondary);
 }
 
 .file-name{
-
-    font-weight:700;
-
+    font-size:14px;
+    font-weight:600;
+    line-height:20px;
     word-break:break-word;
-
 }
 
 .file-size{
-
-    margin-top:4px;
-
-    color:#667085;
-
-    font-size:13px;
-
+    margin-top:2px;
+    color:var(--ink-secondary);
+    font-size:12px;
+    line-height:16px;
 }
-
 
 /* =========================================================
    ENGINE BOX
 ========================================================= */
-
 .engine-box{
-
-    margin-top:20px;
-
-    padding:16px;
-
-    border:1px solid #dbeafe;
-
-    border-radius:12px;
-
-    background:#eff6ff;
-
-    font-size:13px;
-
-    line-height:1.65;
-
+    margin-top:var(--sp-lg);
+    padding:var(--sp-lg);
+    border:1px solid var(--border);
+    border-radius:var(--radius-2xl);
+    background:var(--surface);
+    color:var(--ink-secondary);
+    font-size:14px;
+    line-height:20px;
 }
 
 .engine-title{
-
-    color:#1d4ed8;
-
-    font-weight:800;
-
-    margin-bottom:4px;
-
+    color:var(--ink);
+    font-size:14px;
+    font-weight:600;
+    margin-bottom:var(--sp-sm);
 }
 
+.engine-box b{
+    color:var(--ink);
+    font-weight:600;
+}
+
+.chip-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:var(--sp-sm);
+    margin-bottom:var(--sp-md);
+}
+
+.chip{
+    display:inline-flex;
+    align-items:center;
+    height:36px;
+    padding:0 var(--sp-md);
+    border-radius:var(--radius-full);
+    background:var(--secondary);
+    color:var(--ink);
+    font-size:14px;
+    line-height:20px;
+}
 
 /* =========================================================
-   BUTTON
+   BUTTON  (primary pill)
 ========================================================= */
-
 .start-btn{
-
     width:100%;
-
-    height:52px;
-
-    margin-top:20px;
-
+    height:48px;
+    margin-top:var(--sp-xl);
+    padding:0 var(--sp-xl);
     border:0;
-
-    border-radius:11px;
-
-    background:#ff7a00;
-
-    color:#fff;
-
-    font-size:16px;
-
-    font-weight:700;
-
+    border-radius:var(--radius-full);
+    background:var(--primary);
+    color:var(--on-primary);
+    font-size:14px;
+    font-weight:600;
+    line-height:20px;
     cursor:pointer;
-
+    transition:
+        opacity .15s var(--ease),
+        transform .15s var(--ease);
 }
 
 .start-btn:hover{
+    opacity:.88;
+}
 
-    background:#e96800;
-
+.start-btn:active{
+    transform:scale(.98);
 }
 
 .start-btn:disabled{
-
-    opacity:.5;
-
+    opacity:.35;
     cursor:not-allowed;
-
+    transform:none;
 }
-
 
 /* =========================================================
    PROGRESS
 ========================================================= */
-
 .progress-section{
-
     display:none;
-
-    margin-top:30px;
-
+    margin-top:var(--sp-2xl);
+    padding-top:var(--sp-2xl);
+    border-top:1px solid var(--border);
 }
 
 .progress-header{
-
     display:flex;
-
     justify-content:space-between;
-
-    align-items:center;
-
-    margin-bottom:9px;
-
+    align-items:baseline;
+    margin-bottom:var(--sp-md);
 }
 
 .progress-title{
-
     font-size:20px;
-
-    font-weight:700;
-
+    font-weight:600;
+    line-height:28px;
 }
 
 .progress-percent{
-
-    color:#ff7a00;
-
-    font-weight:800;
-
+    color:var(--ink);
+    font-weight:600;
     font-size:20px;
-
+    line-height:28px;
+    font-variant-numeric:tabular-nums;
 }
 
 .progress{
-
     width:100%;
-
-    height:18px;
-
-    border-radius:20px;
-
+    height:6px;
+    border-radius:var(--radius-full);
     overflow:hidden;
-
-    background:#e5e7eb;
-
+    background:var(--secondary);
 }
 
 .progress-bar{
-
     width:0%;
-
     height:100%;
-
-    background:
-        linear-gradient(
-            90deg,
-            #ff7a00,
-            #ffb000
-        );
-
-    transition:
-        width .25s ease;
-
+    border-radius:var(--radius-full);
+    background:var(--primary);
+    transition:width .25s var(--ease);
 }
 
 .status{
-
-    margin-top:12px;
-
-    color:#667085;
-
+    margin-top:var(--sp-md);
+    color:var(--ink-secondary);
     font-size:14px;
-
+    line-height:20px;
 }
-
 
 /* =========================================================
    PAGE LIST
 ========================================================= */
-
 .page-list{
-
-    margin-top:16px;
-
+    margin-top:var(--sp-lg);
     max-height:300px;
-
     overflow:auto;
+    border:1px solid var(--border);
+    border-radius:var(--radius-xl);
+    background:var(--surface);
+}
 
-    border:1px solid #e5e7eb;
-
-    border-radius:12px;
-
-    background:#fafafa;
-
+.page-list:empty{
+    display:none;
 }
 
 .page-row{
-
     display:flex;
-
     align-items:center;
-
-    gap:10px;
-
-    padding:11px 13px;
-
-    border-bottom:
-        1px solid #eeeeee;
-
-    font-size:13px;
-
+    gap:var(--sp-md);
+    min-height:48px;
+    padding:var(--sp-sm) var(--sp-lg);
+    border-bottom:1px solid var(--border);
+    font-size:14px;
+    line-height:20px;
 }
 
 .page-row:last-child{
-
     border-bottom:0;
-
 }
 
 .page-number{
-
-    width:65px;
-
+    width:64px;
     flex-shrink:0;
-
-    font-weight:700;
-
+    font-weight:600;
 }
 
 .page-message{
-
     flex:1;
-
-    color:#475467;
-
+    color:var(--ink-secondary);
 }
 
 .badge{
+    flex-shrink:0;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    height:24px;
+    padding:0 10px;
+    border-radius:var(--radius-full);
+    background:var(--secondary);
+    color:var(--ink);
+    font-size:12px;
+    font-weight:600;
+    line-height:16px;
+}
 
-    padding:4px 8px;
-
-    border-radius:20px;
-
-    font-size:11px;
-
-    font-weight:700;
-
+/* status dot: colour + text label, never colour alone */
+.badge::before{
+    content:"";
+    width:6px;
+    height:6px;
+    border-radius:var(--radius-full);
+    background:var(--ink-secondary);
 }
 
 .badge.wait{
-
-    background:#eef2f6;
-
-    color:#667085;
-
+    color:var(--ink-secondary);
 }
 
-.badge.process{
-
-    background:#fff4e5;
-
-    color:#b54708;
-
+.badge.process::before{
+    background:var(--warning);
 }
 
-.badge.done{
-
-    background:#eaf8ef;
-
-    color:#16803c;
-
+.badge.done::before{
+    background:var(--success);
 }
 
 .badge.error{
-
-    background:#fff0f0;
-
-    color:#d92d20;
-
+    color:var(--danger);
 }
 
+.badge.error::before{
+    background:var(--danger);
+}
 
 /* =========================================================
    DOWNLOAD
 ========================================================= */
-
 .download-box{
-
     display:none;
-
-    margin-top:25px;
-
-    padding:20px;
-
+    margin-top:var(--sp-2xl);
+    padding:var(--sp-2xl);
     text-align:center;
-
-    border:1px solid #b7ebc6;
-
-    border-radius:13px;
-
-    background:#effaf3;
-
+    border:1px solid var(--border);
+    border-radius:var(--radius-2xl);
+    background:var(--secondary);
 }
 
 .download-box h3{
+    margin:0 0 var(--sp-xs);
+    color:var(--ink);
+    font-size:20px;
+    font-weight:600;
+    line-height:28px;
+}
 
-    margin:
-        0 0 6px;
-
-    color:#16713a;
-
+.download-box h3::before{
+    content:"✓";
+    display:inline-grid;
+    place-items:center;
+    width:24px;
+    height:24px;
+    margin-right:var(--sp-sm);
+    border-radius:var(--radius-full);
+    background:var(--success);
+    color:#fff;
+    font-size:14px;
+    vertical-align:2px;
 }
 
 .download-box p{
-
     margin:0;
-
-    color:#475467;
-
-    font-size:13px;
-
+    color:var(--ink-secondary);
+    font-size:14px;
+    line-height:20px;
 }
 
 .download-btn{
-
-    margin-top:15px;
-
-    padding:13px 24px;
-
+    height:48px;
+    margin-top:var(--sp-lg);
+    padding:0 var(--sp-xl);
     border:0;
-
-    border-radius:10px;
-
-    background:#16803c;
-
-    color:#fff;
-
-    font-size:15px;
-
-    font-weight:700;
-
+    border-radius:var(--radius-full);
+    background:var(--primary);
+    color:var(--on-primary);
+    font-size:14px;
+    font-weight:600;
+    line-height:20px;
     cursor:pointer;
-
+    transition:
+        opacity .15s var(--ease),
+        transform .15s var(--ease);
 }
 
 .download-btn:hover{
-
-    background:#126b32;
-
+    opacity:.88;
 }
 
+.download-btn:active{
+    transform:scale(.98);
+}
 
 /* =========================================================
    ERROR
 ========================================================= */
-
 .error-box{
-
     display:none;
-
-    margin-top:20px;
-
-    padding:14px;
-
-    border:1px solid #ffc7c7;
-
-    border-radius:10px;
-
-    background:#fff1f1;
-
-    color:#b42318;
-
-    font-size:13px;
-
-    line-height:1.5;
-
+    margin-top:var(--sp-lg);
+    padding:var(--sp-md) var(--sp-lg);
+    border:1px solid var(--danger);
+    border-radius:var(--radius-xl);
+    background:var(--surface);
+    color:var(--danger);
+    font-size:14px;
+    line-height:20px;
 }
 
+.error-box::before{
+    content:"Error: ";
+    font-weight:600;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+.footer{
+    margin-top:var(--sp-xl);
+    text-align:center;
+    color:var(--ink-secondary);
+    font-size:12px;
+    line-height:16px;
+}
 
 /* =========================================================
    MOBILE
 ========================================================= */
-
 @media(max-width:650px){
 
     .container{
-
-        width:96%;
-
-        margin:20px auto;
-
+        padding:
+            var(--sp-lg)
+            var(--sp-lg)
+            calc(var(--sp-2xl) + env(safe-area-inset-bottom));
     }
 
     .card{
-
-        padding:20px;
-
+        padding:var(--sp-lg);
+        border:0;
+        background:transparent;
     }
 
     .header h1{
-
         font-size:24px;
-
+        font-weight:500;
+        line-height:32px;
+        letter-spacing:-0.4px;
     }
 
     .progress-title{
-
-        font-size:18px;
-
+        font-size:16px;
+        line-height:24px;
     }
+}
 
+@media (prefers-reduced-motion:reduce){
+    *,
+    *::before,
+    *::after{
+        transition:none !important;
+        animation:none !important;
+    }
 }
 
 </style>
+
+<script>
+/* apply saved theme before paint */
+(function(){
+    try{
+        var t = localStorage.getItem("theme");
+        if(t){ document.documentElement.setAttribute("data-theme", t); }
+    }catch(e){}
+})();
+</script>
 
 </head>
 
 
 <body>
 
+<header class="toolbar">
+    <div class="toolbar-title">
+        <span class="toolbar-logo" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/></svg>
+        </span>
+        PDF Translator
+    </div>
+    <button
+        id="themeToggle"
+        class="icon-button"
+        type="button"
+        aria-label="Toggle dark mode"
+    >
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+</header>
+
+<script>
+(function(){
+    var btn = document.getElementById("themeToggle");
+    function current(){
+        var t = document.documentElement.getAttribute("data-theme");
+        if(t) return t;
+        return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    function sync(){
+        var dark = current() === "dark";
+        document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+        btn.setAttribute("aria-pressed", dark ? "true" : "false");
+    }
+    sync();
+    btn.addEventListener("click", function(){
+        var next = current() === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        try{ localStorage.setItem("theme", next); }catch(e){}
+        sync();
+    });
+})();
+</script>
 
 <div class="container">
 
@@ -687,8 +818,8 @@ body{
     for="pdfFile"
 >
 
-    <div class="upload-icon">
-        📄
+    <div class="upload-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
     </div>
 
     <div class="upload-title">
@@ -734,6 +865,12 @@ body{
 
     <div class="engine-title">
         Open-source translation engine
+    </div>
+
+    <div class="chip-row">
+        <span class="chip">English</span>
+        <span class="chip" aria-hidden="true">→</span>
+        <span class="chip" lang="hi">हिन्दी</span>
     </div>
 
     <div>
@@ -866,16 +1003,11 @@ body{
 </div>
 
 
-<div
-    style="
-        text-align:center;
-        margin-top:20px;
-        color:#98a2b3;
-        font-size:12px;
-    "
->
+<div class="footer">
 
     Open-source browser translation
+
+</div>
 
 </div>
 
